@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zakat Calculator</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🕌 Zakat Calculator</h1>
+      <p class="subtitle">Calculate and track your Zakat obligations</p>
+
+      <!-- Assets Table -->
+      <div class="section">
+        <h2 class="section-title">Assets & Wealth</h2>
+        <div class="controls">
+          <button class="btn btn-add" onclick="addAssetRow()">
+            + Add Asset
+          </button>
+          <button class="btn btn-export" onclick="exportCSV()">
+            💾 Export CSV
+          </button>
+          <button class="btn btn-pdf" onclick="exportPDF()">
+            📄 Export PDF
+          </button>
+          <button
+            class="btn btn-import"
+            onclick="document.getElementById('fileInput').click()"
+          >
+            📂 Import CSV
+          </button>
+          <input
+            type="file"
+            id="fileInput"
+            class="file-input"
+            accept=".csv"
+            onchange="importCSV(event)"
+          />
+        </div>
+
+        <div class="table-wrapper">
+          <table id="assetsTable">
+            <thead>
+              <tr>
+                <th>Stocks/Assets</th>
+                <th>Amount</th>
+                <th>Worth ($)</th>
+                <th>Zakat (2.5%)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="assetsBody">
+              <!-- Rows will be added dynamically -->
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="2" style="text-align: right">Totals:</td>
+                <td id="totalWorth">0.00</td>
+                <td id="totalZakat">0.00</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Payments Table -->
+      <div class="section">
+        <h2 class="section-title">Zakat Payments Made</h2>
+        <div class="controls">
+          <button class="btn btn-add" onclick="addPaymentRow()">
+            + Add Payment
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="paymentsTable">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>How (Method)</th>
+                <th>Amount ($)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsBody">
+              <!-- Rows will be added dynamically -->
+            </tbody>
+            <tfoot>
+              <tr class="total-row">
+                <td colspan="2" style="text-align: right">Total Paid:</td>
+                <td id="totalPaid">0.00</td>
+                <td></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary-box">
+        <h3>Zakat Summary</h3>
+        <div class="summary-grid">
+          <div class="summary-item">
+            <div class="summary-label">Total Zakat Due</div>
+            <div class="summary-value" id="summaryZakat">$0.00</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Total Paid</div>
+            <div class="summary-value" id="summaryPaid">$0.00</div>
+          </div>
+          <div class="summary-item">
+            <div class="summary-label">Remaining to Pay</div>
+            <div class="summary-value" id="summaryRemaining">$0.00</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
